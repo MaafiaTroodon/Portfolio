@@ -17,6 +17,11 @@ export function useProgress(target: RefObject<HTMLElement | null>, offset: UseSc
   return useTransform(() => scrollYProgress.get());
 }
 
+/** The same progress with a little weight, so a mouse wheel’s steps become one glide. */
+export function useGlide(target: RefObject<HTMLElement | null>, offset: UseScrollOptions["offset"]) {
+  return useSpring(useProgress(target, offset), { stiffness: 170, damping: 30, mass: 0.35, restDelta: 0.0005 });
+}
+
 /** Lines of display type that rise out of a mask, one after another. */
 export function Lines({ lines, as: Tag = "h2", className, delay = 0, id }: { lines: ReactNode[]; as?: "h1" | "h2" | "h3" | "h4" | "p"; className?: string; delay?: number; id?: string }) {
   const ref = useRef<HTMLHeadingElement>(null);
@@ -81,7 +86,7 @@ export function Photo({ className, imgClassName, parallax = true, ...img }: Comp
   const y = useTransform(scrollYProgress, [0, 1], ["-5%", "5%"]);
   const still = reduce || !parallax;
   return (
-    <div ref={ref} className={cn("relative overflow-hidden", className)}>
+    <div ref={ref} className={cn("relative overflow-hidden bg-fog/40", className)}>
       <motion.div className={cn("absolute inset-0", !still && "-inset-y-[6%]")} style={{ y: still ? 0 : y }}>
         <Image {...img} alt={img.alt} fill className={cn("object-cover", imgClassName)} />
       </motion.div>

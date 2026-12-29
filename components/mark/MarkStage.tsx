@@ -35,7 +35,7 @@ class Guard extends Component<{ children: ReactNode; onFail: () => void }, { fai
 
 /**
  * Shows a still render of the sculpture at once, then swaps in the live one.
- * The still remains when WebGL is missing, data saver is on or motion is reduced.
+ * The still remains when WebGL is missing or lost, data saver is on or motion is reduced.
  */
 export function MarkStage({ className, poster, posterClassName, onLive, ...props }: Omit<MarkProps, "active" | "onReady"> & { className?: string; poster: string; posterClassName?: string; onLive?: (live: boolean) => void }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -57,6 +57,17 @@ export function MarkStage({ className, poster, posterClassName, onLive, ...props
     if (near && ok) setMounted(true);
   }, [near, ok]);
   useEffect(() => onLive?.(ready), [ready, onLive]);
+  useEffect(() => {
+    const el = ref.current;
+    const lost = () => {
+      setReady(false);
+      setMounted(false);
+      setOk(false);
+    };
+    // The event doesn't bubble, so it is caught on the way down.
+    el?.addEventListener("webglcontextlost", lost, true);
+    return () => el?.removeEventListener("webglcontextlost", lost, true);
+  }, []);
 
   return (
     <div ref={ref} className={className} data-mark={ready ? "live" : "still"}>

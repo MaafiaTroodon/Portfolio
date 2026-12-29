@@ -35,6 +35,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#E6E7E2", colorScheme: "light" };
 
+const SHOW_ALL = "[data-rv]{opacity:1!important;transform:none!important}[data-rv-cover]{display:none!important}";
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -61,8 +63,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en-CA" className={archivo.variable}>
       <body>
         <noscript>
-          <style>{`[data-rv]{opacity:1!important;transform:none!important}[data-rv-cover]{display:none!important}`}</style>
+          <style>{SHOW_ALL}</style>
         </noscript>
+        {/* If the page's scripts never arrive, reveal everything that was waiting to animate in. */}
+        <script dangerouslySetInnerHTML={{ __html: `setTimeout(function(){if(!window.__awake){var s=document.createElement("style");s.id="show-all";s.textContent=${JSON.stringify(SHOW_ALL)};document.head.appendChild(s)}},5000)` }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <Providers>
           <Nav />

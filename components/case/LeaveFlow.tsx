@@ -210,10 +210,10 @@ export function LeaveFlow({ className }: { className?: string }) {
           <div className="no-bar mt-5 grid max-h-[21rem] flex-1 content-start gap-3 overflow-y-auto">
             {!reqs.length && <p className="body text-steel">{view === "Employee" ? "Your requests will appear here." : "Nothing to decide yet. Send a request as the employee first."}</p>}
             {reqs.map((r) => (
-              <div key={r.id} className="border-t border-ink/25 pt-3">
+              <motion.div key={r.id} initial={{ opacity: 0, y: -18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: EASE }} className="border-t border-ink/25 pt-3">
                 <div className="flex items-center justify-between gap-3">
                   <p className="font-semibold">{r.kind}, request {r.id}</p>
-                  <p className={cn("label px-2", r.status === "Approved" ? "bg-optic" : r.status === "Pending" ? "bg-paper" : "bg-ink text-chalk")}>{r.status}</p>
+                  <motion.p key={r.status} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: EASE }} className={cn("label px-2", r.status === "Approved" ? "bg-optic" : r.status === "Pending" ? "bg-paper" : "bg-ink text-chalk")}>{r.status}</motion.p>
                 </div>
                 <ul className="mt-2 flex flex-wrap gap-1">
                   {r.days.map((x) => {
@@ -248,7 +248,7 @@ export function LeaveFlow({ className }: { className?: string }) {
                     </button>
                   )}
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>

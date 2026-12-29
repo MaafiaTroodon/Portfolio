@@ -8,6 +8,7 @@ import { Logo } from "@/components/brand/Logo";
 import { EASE, Lines, Photo, Rise } from "@/components/motion/kit";
 import { Zoom } from "@/components/site/Zoom";
 import { earlierRoles, roles, span, type Role } from "@/lib/content";
+import { useReduced } from "@/lib/use-reduced";
 import { cn } from "@/lib/utils";
 
 // Months are counted from January 2023 = 0, as in lib/content.ts. The line starts in May 2025.
@@ -43,6 +44,7 @@ export function Experience() {
 /** Every role on one line of time. Point at a logo to see exactly when and how long. */
 function Journey() {
   const now = useNow();
+  const reduce = useReduced();
   const [at, setAt] = useState("its");
   const ref = useRef<HTMLDivElement>(null);
   const seen = useInView(ref, { once: true, margin: "0px 0px -15% 0px" });
@@ -75,10 +77,11 @@ function Journey() {
       <div ref={ref} className="no-bar mt-6 overflow-x-auto" tabIndex={-1}>
         <div className="mx-auto w-full min-w-[68rem] max-w-page px-[var(--gut)]">
           <div className="relative mr-16 h-[8.5rem]">
-            <motion.span aria-hidden="true" className="absolute left-0 right-[-4rem] top-8 h-0.5 origin-left bg-ink/25" initial={{ scaleX: 0 }} animate={seen ? { scaleX: 1 } : undefined} transition={{ duration: 1.4, ease: EASE }} />
+            <motion.span data-rv aria-hidden="true" className="absolute left-0 right-[-4rem] top-8 h-0.5 origin-left bg-ink/25" initial={{ scaleX: 0 }} animate={seen ? { scaleX: 1 } : undefined} transition={{ duration: 1.4, ease: EASE }} />
             <motion.span aria-hidden="true" className="absolute top-[1.8rem] h-2 bg-optic outline outline-1 outline-ink" initial={false} animate={{ left: `${pct(r.from)}%`, width: `calc(${pct(r.to ?? now) - pct(r.from)}% + ${r.to === null || r.to >= now ? "4rem" : "0rem"})` }} transition={{ duration: 0.6, ease: EASE }} />
             {line.map((x, i) => (
               <motion.button
+                data-rv
                 key={x.id}
                 type="button"
                 aria-pressed={at === x.id}
@@ -88,7 +91,7 @@ function Journey() {
                 onClick={() => {
                   // On a touch screen the first tap shows the dates and the second opens the role.
                   if (at !== x.id) return setAt(x.id);
-                  document.getElementById(`role-${x.id}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+                  document.getElementById(`role-${x.id}`)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
                 }}
                 className="absolute top-0"
                 style={{ left: `${pct(x.from)}%` }}

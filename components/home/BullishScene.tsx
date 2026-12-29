@@ -6,7 +6,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
-import { InkIn, Lines, Magnetic, Rise, useProgress } from "@/components/motion/kit";
+import { InkIn, Lines, Magnetic, Rise, useGlide } from "@/components/motion/kit";
 
 const S = (n: string) => `/photos/optimized/bullishai-${n}.webp`;
 // Three columns of screens. The middle one of the middle column is the one you land on.
@@ -19,7 +19,7 @@ const wall = [
 export function BullishScene() {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReduced();
-  const p = useProgress(ref, ["start end", "end end"]);
+  const p = useGlide(ref, ["start end", "end end"]);
   const rotateX = useTransform(p, [0.1, 0.82], [54, 0]);
   const rotateZ = useTransform(p, [0.1, 0.82], [-30, 0]);
   const scale = useTransform(p, [0.1, 0.9], [0.82, 1.55]);

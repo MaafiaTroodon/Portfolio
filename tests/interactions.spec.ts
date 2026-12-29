@@ -148,3 +148,10 @@ test("moving between pages works from the case studies", async ({ page }) => {
   await expect(page).toHaveURL(/experience\/portucana/);
   await expect(page.getByRole("heading", { level: 1 })).toBeInViewport();
 });
+
+test("the game is easy to find in the Portucana case study", async ({ page }) => {
+  await page.goto("/experience/portucana");
+  await expect(page.getByTestId("leave-flow")).toHaveCount(1);
+  await page.getByRole("link", { name: "Play with it" }).click();
+  await expect(page.locator("#play").getByRole("button", { name: "Request 2.5 days" })).toBeInViewport({ timeout: 8000 });
+});

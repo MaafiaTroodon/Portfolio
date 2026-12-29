@@ -2,6 +2,7 @@
 
 import { motion, useTransform } from "framer-motion";
 import { useReduced } from "@/lib/use-reduced";
+import { ArrowDown } from "lucide-react";
 import { useRef } from "react";
 import { InkIn, Lines, Photo, Rise, useProgress } from "@/components/motion/kit";
 import { Zoom } from "@/components/site/Zoom";
@@ -58,6 +59,13 @@ const chapters: Chapter[] = [
     ),
   },
   {
+    id: "play",
+    title: "Try it yourself",
+    lead: "Play both sides. Pick days as the employee, decide as the manager, and watch each Microsoft 365 service do its part.",
+    body: <p>Then try to break it: approve the same request twice, cancel a single day, or ask for more time than is left.</p>,
+    visual: <LeaveFlow />,
+  },
+  {
     id: "app",
     title: "The app",
     lead: "Policy is explained at the moment you need it, not buried inside an automation.",
@@ -81,14 +89,11 @@ const chapters: Chapter[] = [
     id: "automation",
     title: "The automation",
     lead: "Six Power Automate flows do the work between tools. The main one carries a request from start to finish.",
-    body: <p>Multi-date requests, half days and retries meant one rule mattered above all: doing something twice must never count twice. Send a request, approve it, then try approving it again.</p>,
+    body: <p>Multi-date requests, half days and retries meant one rule mattered above all: doing something twice must never count twice. You can test that rule in <a href="#play" className="underline underline-offset-4 hover:text-ink">the playable version</a>.</p>,
     visual: (
-      <div className="grid gap-10">
-        <LeaveFlow />
-        <div className="grid gap-6 sm:grid-cols-[1.25fr_1fr] sm:items-start">
+      <div className="grid gap-6 sm:grid-cols-[1.25fr_1fr] sm:items-start">
           <Shot src={o("main-flow")} alt="Main Power Automate workflow with nested conditions and processing branches." title="The main request flow" w={1274} h={1646} sizes="(max-width: 640px) 92vw, 38vw" />
           <Shot src={o("rollover")} alt="Scheduled flow that creates missing leave-year records for active employees." title="The yearly rollover" w={820} h={909} sizes="(max-width: 640px) 92vw, 30vw" />
-        </div>
       </div>
     ),
     more: {
@@ -169,6 +174,9 @@ export function PortucanaCase() {
             <Lines as="h1" lines={["Time off,", "handled"]} className="display d-xl" delay={0.1} />
             <div className="max-w-[40rem]">
               <p className="lead">I spotted a process problem in a construction company, proposed the fix, then designed and built it.</p>
+              <a href="#play" className="btn-optic mt-7">
+                Play with it <ArrowDown aria-hidden="true" className="h-4 w-4" />
+              </a>
               <dl className="mt-8 grid gap-5 border-t border-chalk/25 pt-5 sm:grid-cols-3">
                 {[["Company", "Portucana Construction Services Limited"], ["Role", "Systems & Data Analyst Co-op"], ["When", "May – Aug 2026, Halifax"]].map(([k, v]) => (
                   <div key={k}>

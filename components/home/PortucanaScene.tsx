@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 import { LeaveFlow } from "@/components/case/LeaveFlow";
-import { InkIn, Lines, Magnetic, Rise, useProgress } from "@/components/motion/kit";
+import { InkIn, Lines, Magnetic, Rise, useGlide } from "@/components/motion/kit";
 import { useReduced } from "@/lib/use-reduced";
 import { cn } from "@/lib/utils";
 
@@ -31,7 +31,7 @@ const built = [
 export function PortucanaScene() {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReduced();
-  const p = useProgress(ref, ["start end", "end end"]);
+  const p = useGlide(ref, ["start end", "end end"]);
   const rotateX = useTransform(p, [0.1, 0.8], [52, 0]);
   const rotateZ = useTransform(p, [0.1, 0.8], [28, 0]);
   const scale = useTransform(p, [0.1, 0.86], [0.9, 1.2]);
