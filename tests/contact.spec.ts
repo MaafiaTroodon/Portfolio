@@ -4,6 +4,7 @@ import { expect, test, type Page } from "@playwright/test";
 async function fill(page: Page) {
   await page.getByLabel("Name", { exact: true }).fill("Test Person");
   await page.getByLabel("Email", { exact: true }).fill("test@example.com");
+  await page.getByLabel("Subject", { exact: true }).fill("A role");
   await page.getByLabel("Message", { exact: true }).fill("This is only a test.");
 }
 
@@ -17,7 +18,7 @@ test("sends the form and confirms", async ({ page }) => {
   await fill(page);
   await page.getByRole("button", { name: "Send message" }).click();
   await expect(page.getByText("Message sent.")).toBeVisible();
-  expect(body).toMatchObject({ name: "Test Person", email: "test@example.com", subject: "Job opportunity" });
+  expect(body).toMatchObject({ name: "Test Person", email: "test@example.com", subject: "A role" });
 });
 
 test("keeps the message when sending fails", async ({ page }) => {
@@ -36,10 +37,9 @@ test("explains missing fields", async ({ page }) => {
   await expect(page.getByLabel("Name", { exact: true })).toHaveAttribute("aria-invalid", "true");
 });
 
-test("Start a project chooses the M² topic", async ({ page }) => {
+test("Start a project fills in the M² subject", async ({ page }) => {
   await page.goto("/m2");
   await page.getByRole("link", { name: "Tell me about it" }).click();
-  await expect(page.getByRole("radio", { name: "M² project" })).toBeChecked();
   await expect(page.getByLabel("Subject")).toHaveValue("M² project");
   await expect(page.locator("#contact")).toBeInViewport();
 });

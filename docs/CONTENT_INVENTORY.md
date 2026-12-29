@@ -44,7 +44,8 @@ Made for the Portfolio 2.0 redesign, so nothing valuable is lost. "Shortened" me
 | MyWorship letter, dashboard and mobile screens | Experience (the letter is also on `/about`) |
 | Portucana screens, flows, calendar, list and three emails (anonymised) | Case study |
 | Three tennis photos | Home. Two were sideways and are now upright. One was a screenshot and is cropped to the photo |
-| Three resumes (PDF) | Contact section, menu and footer. Files unchanged |
+| Three resumes (PDF) | Their own Resume section with page previews, plus menu and footer. Files unchanged; if a PDF changes, export its pages again to `public/resumes/` |
+| Employer logos | `public/logos/`, all vector. Aramark, KFC, McDonald’s, Outlier, Handshake and Dalhousie use official artwork. Butcher’s Block, HEADStart, Mercor, MyWorship and Portucana were redrawn from the image files available |
 | Education and four learning areas | `/about` |
 
 No original image or document was deleted from `public/`.

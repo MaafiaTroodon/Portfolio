@@ -18,7 +18,7 @@ export function useProgress(target: RefObject<HTMLElement | null>, offset: UseSc
 }
 
 /** Lines of display type that rise out of a mask, one after another. */
-export function Lines({ lines, as: Tag = "h2", className, delay = 0, id }: { lines: ReactNode[]; as?: "h1" | "h2" | "h3" | "p"; className?: string; delay?: number; id?: string }) {
+export function Lines({ lines, as: Tag = "h2", className, delay = 0, id }: { lines: ReactNode[]; as?: "h1" | "h2" | "h3" | "h4" | "p"; className?: string; delay?: number; id?: string }) {
   const ref = useRef<HTMLHeadingElement>(null);
   const seen = useInView(ref, { once: true, margin: "0px 0px -12% 0px" });
   return (

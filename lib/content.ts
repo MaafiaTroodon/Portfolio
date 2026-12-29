@@ -12,15 +12,16 @@ export const site = {
 export const nav = [
   { label: "Work", href: "/#projects", id: "projects" },
   { label: "Experience", href: "/#work-experience", id: "work-experience" },
+  { label: "Resume", href: "/#resume", id: "resume" },
   { label: "About", href: "/#about", id: "about" },
   { label: "M²", href: "/m2", id: "m2" },
   { label: "Contact", href: "/#contact", id: "contact" },
 ];
 
 export const resumes = [
-  { label: "Software", file: "/Software_Resume.pdf", focus: "Software engineering and full-stack development" },
-  { label: "Data analyst", file: "/Data_Analyst%20_Resume.pdf", focus: "Data analysis, reporting and business systems" },
-  { label: "General", file: "/general_resume.pdf", focus: "Systems, data, software and support" },
+  { id: "software", label: "Software", file: "/Software_Resume.pdf", focus: "Software engineering and full-stack development", pages: ["/resumes/software-1.webp"] },
+  { id: "data", label: "Data analyst", file: "/Data_Analyst%20_Resume.pdf", focus: "Data analysis, reporting and business systems", pages: ["/resumes/data-1.webp"] },
+  { id: "general", label: "General", file: "/general_resume.pdf", focus: "Systems, data, software and support", pages: ["/resumes/general-1.webp", "/resumes/general-2.webp"] },
 ];
 
 export type Role = {
@@ -36,13 +37,14 @@ export type Role = {
   line: string;
   points: string[];
   tools: string[];
-  logo?: string;
+  logo: string;
   href?: string;
 };
 
 export const roles: Role[] = [
   {
     id: "its",
+    logo: "/logos/dalhousie.svg",
     role: "Student Support Desk Technician",
     org: "Dalhousie University Information Technology Services",
     kind: "Part-time contract",
@@ -55,10 +57,10 @@ export const roles: Role[] = [
       "Resolve network, sign-in and Brightspace issues, document each incident and escalate to specialised ITS teams.",
     ],
     tools: ["Jira", "Microsoft Azure", "Microsoft 365", "Brightspace", "Windows", "macOS", "Linux"],
-    logo: "/photos/DalhousieLogo.webp",
   },
   {
     id: "handshake",
+    logo: "/logos/handshake.svg",
     role: "Multimodal AI Training & Evaluation Specialist",
     org: "Handshake AI",
     kind: "Contract",
@@ -73,6 +75,7 @@ export const roles: Role[] = [
   },
   {
     id: "mercor",
+    logo: "/logos/mercor.svg",
     role: "AI Coding Task Contributor, Software Engineering",
     org: "Mercor",
     kind: "Contract",
@@ -88,6 +91,7 @@ export const roles: Role[] = [
   },
   {
     id: "outlier",
+    logo: "/logos/outlier.svg",
     role: "AI Training & Evaluation Specialist",
     org: "Outlier AI",
     kind: "Contract",
@@ -102,6 +106,7 @@ export const roles: Role[] = [
   },
   {
     id: "portucana",
+    logo: "/logos/portucana.svg",
     role: "Systems & Data Analyst Co-op",
     org: "Portucana Construction Services Limited",
     kind: "Co-op",
@@ -119,6 +124,7 @@ export const roles: Role[] = [
   },
   {
     id: "headstart",
+    logo: "/logos/headstart.svg",
     role: "Help Desk & Front Desk Assistant",
     org: "HEADStart Tennis Centre",
     kind: "Part-time contract",
@@ -133,6 +139,7 @@ export const roles: Role[] = [
   },
   {
     id: "classroom",
+    logo: "/logos/dalhousie.svg",
     role: "Classroom Technology Support",
     org: "Dalhousie University Information Technology Services",
     kind: "Part-time",
@@ -144,10 +151,10 @@ export const roles: Role[] = [
       "Kept the person at the front of the room informed, documented incidents and escalated deeper account, network or hardware faults.",
     ],
     tools: ["AV systems", "Windows", "macOS", "Incident response"],
-    logo: "/photos/DalhousieLogo.webp",
   },
   {
     id: "safety",
+    logo: "/logos/dalhousie.svg",
     role: "Community Safety Team Member",
     org: "Dalhousie University",
     kind: "Part-time",
@@ -159,10 +166,10 @@ export const roles: Role[] = [
       "Worked independently and knew when something needed escalation.",
     ],
     tools: ["Communication", "Situational awareness", "Independent judgment"],
-    logo: "/photos/DalhousieLogo.webp",
   },
   {
     id: "myworship",
+    logo: "/logos/myworship.svg",
     role: "Backend Developer & Backend Team Lead",
     org: "MyWorship",
     kind: "Volunteer",
@@ -175,16 +182,23 @@ export const roles: Role[] = [
       "Gained practical exposure to AWS and preparing backend services for deployment.",
     ],
     tools: ["Java", "Spring Boot", "MongoDB", "REST APIs", "AWS", "Agile"],
-    logo: "/photos/worshiplogo.png",
   },
 ];
 
 export const earlierRoles = [
-  { org: "Aramark Canada", role: "Customer Service Representative", dates: "Sep 2024 – Nov 2025" },
-  { org: "Butcher’s Block Bar and Grill", role: "Bartender", dates: "Aug 2023 – Sep 2024" },
-  { org: "KFC", role: "Customer Service Representative", dates: "Jan – Jun 2023" },
-  { org: "McDonald’s", role: "Customer Service Representative", dates: "Jan – Apr 2023" },
+  { org: "Aramark Canada", role: "Customer Service Representative", dates: "Sep 2024 – Nov 2025", months: 15, logo: "/logos/aramark.svg" },
+  { org: "Butcher’s Block Bar and Grill", role: "Bartender", dates: "Aug 2023 – Sep 2024", months: 14, logo: "/logos/butchers-block.svg" },
+  { org: "KFC", role: "Customer Service Representative", dates: "Jan – Jun 2023", months: 6, logo: "/logos/kfc.svg" },
+  { org: "McDonald’s", role: "Customer Service Representative", dates: "Jan – Apr 2023", months: 4, logo: "/logos/mcdonalds.svg" },
 ];
+
+/** "4 months", "1 yr 3 mos": counted the way LinkedIn counts, first and last month included. */
+export const span = (months: number) => {
+  const y = Math.floor(months / 12);
+  const m = months % 12;
+  if (!y) return `${m} month${m === 1 ? "" : "s"}`;
+  return `${y} yr${y > 1 ? "s" : ""}${m ? ` ${m} mo${m > 1 ? "s" : ""}` : ""}`;
+};
 
 export type Project = {
   id: string;

@@ -66,7 +66,7 @@ const chapters: Chapter[] = [
     id: "data",
     title: "When a provider fails",
     lead: "Financial APIs disagree about limits, fields and symbols, and they go down. So no chart depends on just one.",
-    body: <p>Short ranges try two providers. Longer ranges can fall through to four. Break a few and see.</p>,
+    body: <p>If the first source doesn’t answer, the app quietly asks the next one, and the person looking at the chart never notices. One-day charts have two sources, longer ones have four. Break the one that’s answering and watch.</p>,
     visual: <Fallback />,
     more: {
       label: "How quotes and news work",

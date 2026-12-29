@@ -81,10 +81,10 @@ const chapters: Chapter[] = [
     id: "automation",
     title: "The automation",
     lead: "Six Power Automate flows do the work between tools. The main one carries a request from start to finish.",
-    body: <p>Multi-date requests, half days and retries meant one rule mattered above all: doing something twice must never count twice. Try it.</p>,
+    body: <p>Multi-date requests, half days and retries meant one rule mattered above all: doing something twice must never count twice. Send a request, approve it, then try approving it again.</p>,
     visual: (
       <div className="grid gap-10">
-        <LeaveFlow className="outline outline-1 outline-ink/20" />
+        <LeaveFlow />
         <div className="grid gap-6 sm:grid-cols-[1.25fr_1fr] sm:items-start">
           <Shot src={o("main-flow")} alt="Main Power Automate workflow with nested conditions and processing branches." title="The main request flow" w={1274} h={1646} sizes="(max-width: 640px) 92vw, 38vw" />
           <Shot src={o("rollover")} alt="Scheduled flow that creates missing leave-year records for active employees." title="The yearly rollover" w={820} h={909} sizes="(max-width: 640px) 92vw, 30vw" />

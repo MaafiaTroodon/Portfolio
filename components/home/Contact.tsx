@@ -2,20 +2,12 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowDownToLine, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { EASE, Lines, Rise } from "@/components/motion/kit";
-import { resumes, site } from "@/lib/content";
+import { Lines, Rise } from "@/components/motion/kit";
+import { site } from "@/lib/content";
 import { contactSchema, type ContactFormData } from "@/lib/schemas";
-import { cn } from "@/lib/utils";
-
-const topics = [
-  { id: "hire", label: "I’m hiring", subject: "Job opportunity", hint: "The role, the team and where it’s based." },
-  { id: "m2", label: "M² project", subject: "M² project", hint: "What your business does, and what’s slowing it down." },
-  { id: "freelance", label: "Freelance work", subject: "Freelance work", hint: "What you need built, and roughly when." },
-  { id: "collab", label: "Collaborate", subject: "Collaboration", hint: "The idea, and where I’d fit." },
-];
 
 export function Contact() {
   return (
@@ -25,8 +17,8 @@ export function Contact() {
         <div className="mt-14 grid gap-x-20 gap-y-16 lg:mt-20 lg:grid-cols-[1.35fr_1fr]">
           <Form />
           <div className="flex flex-col gap-14">
-            <Resumes />
             <Rise>
+              <p className="lead mb-10 max-w-[28rem]">I’m looking for software, data and automation roles, and I take on small business projects through M².</p>
               <h3 className="display d-sm">Direct</h3>
               <ul className="mt-3 border-t border-ink/25">
                 {[
@@ -52,54 +44,18 @@ export function Contact() {
   );
 }
 
-function Resumes() {
-  const [at, setAt] = useState(0);
-  return (
-    <Rise>
-      <div id="resume" className="scroll-mt-28">
-        <h3 className="display d-sm">Resumes</h3>
-        <ul className="mt-3 border-t border-ink/25">
-          {resumes.map((r, i) => (
-            <li key={r.file} onPointerEnter={() => setAt(i)} onFocus={() => setAt(i)} className="relative border-b border-ink/25">
-              {at === i && <motion.span layoutId="cv" aria-hidden="true" className="absolute inset-0 bg-optic" transition={{ duration: 0.45, ease: EASE }} />}
-              <div className={cn("relative flex items-center justify-between gap-3 py-2 transition-[padding] duration-500 ease-out", at === i ? "px-4" : "px-0")}>
-                <a href={r.file} target="_blank" rel="noopener" className="flex min-h-14 flex-1 flex-col justify-center" aria-label={`Open the ${r.label} resume`}>
-                  <span className="font-semibold">{r.label}</span>
-                  <span className={cn("label", at === i ? "text-ink" : "text-steel")}>{r.focus}</span>
-                </a>
-                <a href={r.file} download className="flex h-12 w-12 shrink-0 items-center justify-center hover:bg-ink hover:text-chalk" aria-label={`Download the ${r.label} resume`}>
-                  <ArrowDownToLine aria-hidden="true" className="h-5 w-5" />
-                </a>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </Rise>
-  );
-}
-
 function Form() {
-  const [topic, setTopic] = useState(topics[0]);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
   const { register, handleSubmit, formState, reset, setValue, getValues } = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema),
-    defaultValues: { name: "", email: "", subject: topics[0].subject, message: "", honeypot: "", website: "" },
+    defaultValues: { name: "", email: "", subject: "", message: "", honeypot: "", website: "" },
   });
   const { errors } = formState;
 
-  const pick = (t: (typeof topics)[number]) => {
-    setTopic(t);
-    // Keep a subject the visitor typed; replace only the suggested ones.
-    if (topics.some((x) => x.subject === getValues("subject")) || !getValues("subject")) setValue("subject", t.subject);
-  };
-
-  // Links such as /?topic=m2#contact choose the topic for you.
+  // Links such as /?topic=m2#contact fill in the subject, unless the visitor already typed one.
   useEffect(() => {
     const read = () => {
-      const id = new URLSearchParams(window.location.search).get("topic");
-      const t = topics.find((x) => x.id === id);
-      if (t) pick(t);
+      if (new URLSearchParams(window.location.search).get("topic") === "m2" && !getValues("subject")) setValue("subject", "M² project");
     };
     read();
     const click = (e: MouseEvent) => {
@@ -108,7 +64,7 @@ function Form() {
     };
     document.addEventListener("click", click);
     return () => document.removeEventListener("click", click);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once; pick only touches stable setters
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once; the form setters are stable
   }, []);
 
   const send = async (data: ContactFormData) => {
@@ -118,7 +74,7 @@ function Form() {
       const out = await res.json().catch(() => ({}));
       if (!res.ok || !out.ok) throw new Error();
       setStatus("sent");
-      reset({ name: "", email: "", subject: topic.subject, message: "", honeypot: "", website: "" });
+      reset({ name: "", email: "", subject: "", message: "", honeypot: "", website: "" });
     } catch {
       setStatus("failed");
     }
@@ -135,25 +91,12 @@ function Form() {
   return (
     <Rise>
       <form onSubmit={handleSubmit(send)} noValidate aria-label="Contact form">
-        <fieldset>
-          <legend className="font-semibold">What’s this about?</legend>
-          <div className="mt-3 grid grid-cols-2 gap-1 xl:grid-cols-4">
-            {topics.map((t) => (
-              <label key={t.id} className="relative flex min-h-14 cursor-pointer items-center justify-center bg-paper px-2 text-center font-semibold has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2">
-                <input type="radio" name="topic" className="sr-only" checked={topic.id === t.id} onChange={() => pick(t)} />
-                {topic.id === t.id && <motion.span layoutId="topic" aria-hidden="true" className="absolute inset-0 bg-ink" transition={{ duration: 0.45, ease: EASE }} />}
-                <span className={cn("relative transition-colors", topic.id === t.id && "text-chalk")}>{t.label}</span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
-
         <div aria-hidden="true" className="hidden">
           <input type="text" tabIndex={-1} autoComplete="off" {...register("honeypot")} />
           <input type="text" tabIndex={-1} autoComplete="off" {...register("website")} />
         </div>
 
-        <div className="mt-9 grid gap-x-8 gap-y-7 sm:grid-cols-2">
+        <div className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
           <div>
             <label htmlFor="name" className="font-semibold">Name</label>
             <input type="text" autoComplete="name" {...props("name")} />
@@ -171,7 +114,7 @@ function Form() {
           </div>
           <div className="sm:col-span-2">
             <label htmlFor="message" className="font-semibold">Message</label>
-            <textarea rows={4} placeholder={topic.hint} {...props("message")} />
+            <textarea rows={4} placeholder="A role, a project or a question. All welcome." {...props("message")} />
             {err("message")}
           </div>
         </div>

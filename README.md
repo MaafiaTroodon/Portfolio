@@ -50,4 +50,4 @@ Set these in Netlify, never in the repository: `DATABASE_URL`, `RESEND_API_KEY`,
 
 ## Licence
 
-MIT for the code, see [LICENSE](./LICENSE). The Archivo typeface is under the SIL Open Font License, included in `app/fonts/`. Photos, certificates and resumes are not licensed for reuse.
+MIT for the code, see [LICENSE](./LICENSE). The Archivo typeface is under the SIL Open Font License, included in `app/fonts/`. Photos, certificates and resumes are not licensed for reuse. Employer logos in `public/logos/` belong to their owners and only show where I have worked.

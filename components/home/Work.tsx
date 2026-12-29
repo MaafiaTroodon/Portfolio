@@ -1,16 +1,15 @@
 "use client";
 
-import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
 import { useReduced } from "@/lib/use-reduced";
-import { ArrowRight, ArrowUpRight, Plus } from "lucide-react";
+import { ArrowUpRight, Plus } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
-import { useRef, useState, type PointerEvent } from "react";
-import { LeaveFlow } from "@/components/case/LeaveFlow";
-import { EASE, InkIn, Lines, Magnetic, Photo, Rise, useProgress } from "@/components/motion/kit";
+import { useState, type PointerEvent } from "react";
+import { EASE, InkIn, Lines, Photo } from "@/components/motion/kit";
 import { moreProjects, type Project } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import { BullishScene } from "./BullishScene";
+import { PortucanaScene } from "./PortucanaScene";
 
 export function Work() {
   return (
@@ -25,50 +24,6 @@ export function Work() {
       <PortucanaScene />
       <MoreWork />
     </section>
-  );
-}
-
-function PortucanaScene() {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReduced();
-  const p = useProgress(ref, ["start end", "end start"]);
-  const phone = useTransform(p, [0, 1], [90, -90]);
-  const turn = useTransform(p, [0.1, 0.55], [-26, -8]);
-  return (
-    <article data-tone="paper" aria-labelledby="portucana-title" className="relative overflow-hidden">
-      <div className="wrap pb-20 pt-28 lg:pb-28 lg:pt-44">
-        <div className="grid gap-x-16 gap-y-8 lg:grid-cols-[1.5fr_1fr] lg:items-end">
-          <Lines as="h3" id="portucana-title" lines={["Time off,", "handled"]} className="display d-xl" />
-          <Rise className="max-w-[34rem] pb-2">
-            <p className="lead">
-              At Portucana Construction Services, vacation requests lived in conversations and separate messages. I proposed a portal, then built it.
-            </p>
-          </Rise>
-        </div>
-
-        <div ref={ref} className="mt-14 grid items-center gap-10 lg:mt-20 lg:grid-cols-[1fr_1.55fr] lg:gap-16">
-          <div className="relative flex justify-center [perspective:1200px]">
-            <motion.div style={reduce ? undefined : { y: phone, rotateY: turn }} className="relative w-[64%] max-w-[21rem] lg:w-[82%]">
-              <Image src="/photos/optimized/portucana-home-page.webp" alt="The portal’s employee home screen, showing illustrative vacation and sick-leave balances." width={953} height={1651} sizes="(max-width: 1024px) 64vw, 26vw" className="h-auto w-full shadow-[0_40px_80px_-30px_rgba(12,14,13,.55)]" />
-            </motion.div>
-          </div>
-          <Rise>
-            <p className="mb-4 font-semibold">Be the manager. Approve it, then try approving it again.</p>
-            <LeaveFlow className="shadow-[0_40px_80px_-40px_rgba(12,14,13,.45)]" />
-            <p className="label mt-3 text-steel">A model of the real logic, using made-up data.</p>
-          </Rise>
-        </div>
-
-        <div className="mt-14 flex flex-wrap items-center justify-between gap-x-10 gap-y-6 border-t border-ink/25 pt-6 lg:mt-20">
-          <p className="label max-w-[38rem] text-steel">Power Apps, Power Automate, SharePoint, Outlook, Power BI and QuickBooks Online. Systems &amp; Data Analyst Co-op, May to August 2026.</p>
-          <Magnetic>
-            <Link href="/experience/portucana" className="btn-ink">
-              Read the case study <ArrowRight aria-hidden="true" className="h-4 w-4" />
-            </Link>
-          </Magnetic>
-        </div>
-      </div>
-    </article>
   );
 }
 
