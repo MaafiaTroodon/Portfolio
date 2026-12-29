@@ -1,12 +1,14 @@
-import type { Metadata } from "next";
-import { PortucanaCaseStudy } from "@/components/experience/PortucanaCaseStudy";
+import { pageMeta } from "@/lib/meta";
+import { PortucanaCase } from "@/components/case/PortucanaCase";
 
-export const metadata: Metadata = {
-  title: "Portucana Time-Off Portal Case Study | Malhar Mahajan",
-  description:
-    "How I identified an internal process problem and designed, built, tested, and documented a Power Apps, Power Automate, SharePoint, and Microsoft 365 solution at Portucana Construction Services.",
-};
-
-export default function PortucanaExperiencePage() {
-  return <PortucanaCaseStudy />;
+const description = "How a Computer Science co-op student designed and built a leave-management system with Power Apps, Power Automate and SharePoint for a Halifax construction company.";
+export const metadata = pageMeta({
+  title: "Portucana time-off portal, case study",
+  social: "Time off, handled: the Portucana portal",
+  description,
+  path: "/experience/portucana",
+  type: "article",
+});
+export default function Page() {
+  return <PortucanaCase />;
 }

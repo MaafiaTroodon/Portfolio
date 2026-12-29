@@ -1,19 +1,14 @@
-import type { Metadata } from "next";
-import { BullishAICaseStudy } from "@/components/projects/BullishAICaseStudy";
+import { pageMeta } from "@/lib/meta";
+import { BullishCase } from "@/components/case/BullishCase";
 
-export const metadata: Metadata = {
-  title: "BullishAI Engineering Case Study | Malhar Mahajan",
-  description:
-    "Engineering deep dive into BullishAI, a full-stack market research platform combining multi-provider financial data, portfolio analytics, PostgreSQL, background jobs, and AI-assisted research.",
-  openGraph: {
-    title: "BullishAI Engineering Case Study | Malhar Mahajan",
-    description:
-      "A technical case study covering BullishAI's market-data fallbacks, AI context pipeline, portfolio engine, PostgreSQL state, and background jobs.",
-    type: "article",
-    images: ["/photos/optimized/bullishai-home.webp"],
-  },
-};
-
-export default function BullishAiProjectPage() {
-  return <BullishAICaseStudy />;
+const description = "Inside BullishAI, a solo-built market research platform: multi-provider data, AI research grounded in live context, a paper portfolio and background jobs.";
+export const metadata = pageMeta({
+  title: "BullishAI, case study",
+  social: "BullishAI: many imperfect sources, one product",
+  description,
+  path: "/projects/bullishai",
+  type: "article",
+});
+export default function Page() {
+  return <BullishCase />;
 }

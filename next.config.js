@@ -4,7 +4,11 @@ const nextConfig = {
   distDir: process.env.NEXT_DIST_DIR || '.next',
   outputFileTracingRoot: __dirname,
   images: {
-    unoptimized: true,
+    // Photos ship in two pre-built sizes, so no image service is needed.
+    loader: 'custom',
+    loaderFile: './lib/image-loader.ts',
+    deviceSizes: [420, 840, 1800],
+    imageSizes: [96, 256],
   },
   async headers() {
     return [
